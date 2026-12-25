@@ -830,7 +830,13 @@ private fun LibraryHeader(
             }
         }
     val visibleFilter = selectedFilter.takeIf { it in filterOptions }
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            text = "Your Library",
+            style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(top = 4.dp),
+        )
         ChipShelf(
             options = filterOptions,
             selectedOption = visibleFilter,
