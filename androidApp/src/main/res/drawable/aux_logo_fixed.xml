@@ -6,6 +6,7 @@
     <path
         android:fillColor="#000000"
         android:pathData="M0,0h100v100h-100z" />
+    <group android:scaleX="0.76" android:scaleY="0.76" android:pivotX="50" android:pivotY="50">
     <path
         android:fillColor="#D6B66F"
         android:pathData="M50,15 L22,79 H33 L50,40 L67,79 H78 Z" />
@@ -15,4 +16,5 @@
     <path
         android:fillColor="#D6B66F"
         android:pathData="M10,78 C10,73 14,69 19,69 C24,69 28,73 28,78 C28,83 24,87 19,87 C14,87 10,83 10,78 Z" />
+    </group>
 </vector>
