@@ -1,5 +1,5 @@
 /**
- * Metrolist Project (C) 2026
+ * Original Metrolist Project (C) 2026; Aux fork maintained by Cod3uchiha
  * Licensed under GPL-3.0 | See git history for contributors
  */
 
