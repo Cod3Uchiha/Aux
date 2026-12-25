@@ -90,16 +90,15 @@ enum class AppIcon(
         this != CHRISTMAS || date.month == Month.DECEMBER || (date.month == Month.JANUARY && date.day <= 7)
 
     companion object {
-        fun fromPreference(value: String): AppIcon = entries.firstOrNull { it.name == value } ?: ORIGINAL
+        fun fromPreference(value: String): AppIcon = ORIGINAL
 
         /** The icons the picker offers today, including an out-of-season [selected] icon. */
         fun available(
             regionRestricted: Boolean,
             selected: AppIcon,
         ): List<AppIcon> {
-            val today = Clock.System.todayIn(TimeZoneContext.System.currentTimeZone())
-            val restricted = if (regionRestricted) setOf(PRIDE_SPECIAL, PRIDE_SPECTRUM) else emptySet()
-            return entries.filter { it !in restricted && (it == selected || it.isInSeason(today)) }
+            // Aux ships one fixed black-background launcher identity.
+            return listOf(ORIGINAL)
         }
     }
 }
