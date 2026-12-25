@@ -13,6 +13,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import com.metrolist.android.utils.AppFontManager
 import com.metrolist.android.utils.QuickFontManager
 import com.metrolist.shared.settings.FontOption
@@ -35,13 +36,13 @@ fun getAppTypography(): Typography {
     return remember(typography, font) {
         Typography(
             fontFamily = font,
-            displayLarge = typography.displayLarge.copy(fontFamily = font),
-            displayMedium = typography.displayMedium.copy(fontFamily = font),
+            displayLarge = typography.displayLarge.copy(fontFamily = font, fontWeight = FontWeight.SemiBold),
+            displayMedium = typography.displayMedium.copy(fontFamily = font, fontWeight = FontWeight.SemiBold),
             displaySmall = typography.displaySmall.copy(fontFamily = font),
-            headlineLarge = typography.headlineLarge.copy(fontFamily = font),
-            headlineMedium = typography.headlineMedium.copy(fontFamily = font),
+            headlineLarge = typography.headlineLarge.copy(fontFamily = font, fontWeight = FontWeight.SemiBold),
+            headlineMedium = typography.headlineMedium.copy(fontFamily = font, fontWeight = FontWeight.SemiBold),
             headlineSmall = typography.headlineSmall.copy(fontFamily = font),
-            titleLarge = typography.titleLarge.copy(fontFamily = font),
+            titleLarge = typography.titleLarge.copy(fontFamily = font, fontWeight = FontWeight.Medium),
             titleMedium = typography.titleMedium.copy(fontFamily = font),
             titleSmall = typography.titleSmall.copy(fontFamily = font),
             bodyLarge = typography.bodyLarge.copy(fontFamily = font),
