@@ -177,7 +177,7 @@ fun FullscreenPlayerContent(
             if (!supportsNativeBlur()) {
                 BlurredArtworkBackground(
                     url = currentSong.displayThumbnail,
-                    modifier = Modifier.fillMaxSize().alpha(0.35f),
+                    modifier = Modifier.fillMaxSize().alpha(0.22f),
                     blurRadiusPx = 120f,
                     crossfade = true,
                 )
@@ -188,8 +188,8 @@ fun FullscreenPlayerContent(
                     modifier =
                         Modifier
                             .fillMaxSize()
-                            .alpha(0.35f)
-                            .nativeBlurCompat(120f, enabled = true),
+                            .alpha(0.22f)
+                            .nativeBlurCompat(140f, enabled = true),
                     contentScale = ContentScale.Crop,
                 )
             }
@@ -500,8 +500,8 @@ private fun FullscreenControlsOverlay(
                             onSkipNext = onSkipNext,
                             onLongSkipPrevious = onLongSkipPrevious,
                             onLongSkipNext = onLongSkipNext,
-                            buttonHeight = 56.dp,
-                            showLabels = true,
+                            buttonHeight = 64.dp,
+                            showLabels = false,
                             useRoundedRect = Settings.shared.useRoundedRectPlayButton,
                             playPauseFocusRequester = if (isTv) playPauseFocusRequester else null,
                         )
