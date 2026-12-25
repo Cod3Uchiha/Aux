@@ -1,0 +1,28 @@
+name: Aux Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "androidApp/**"
+      - "shared/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/aux-android-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/reusable-android-build.yml
+    permissions:
+      contents: read
+    with:
+      variant: debug
+      upload-artifact: true
+      require-signing: false
+      run-verification: true
+      assemble: true
