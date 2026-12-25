@@ -15,11 +15,11 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 val MetrolistShapes =
     Shapes(
-        extraSmall = RoundedCornerShape(16.dp),
-        small = RoundedCornerShape(20.dp),
-        medium = RoundedCornerShape(24.dp),
-        large = RoundedCornerShape(28.dp),
-        extraLarge = RoundedCornerShape(32.dp),
+        extraSmall = RoundedCornerShape(8.dp),
+        small = RoundedCornerShape(12.dp),
+        medium = RoundedCornerShape(16.dp),
+        large = RoundedCornerShape(16.dp),
+        extraLarge = RoundedCornerShape(24.dp),
     ).run {
         copy(
             extraSmall = extraSmall.morphSafe(),
@@ -39,11 +39,11 @@ private val EnhancedAlbumArtShape = RoundedCornerShape(32.dp)
 
 object ComponentShapes {
     val CardShape = RoundedCornerShape(20.dp)
-    val BottomSheetShape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+    val BottomSheetShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
     val SmallThumbnailShape = EnhancedSmallThumbnailShape
     val ThumbnailShape = EnhancedThumbnailShape
     val AlbumArtShape = EnhancedAlbumArtShape
-    val MenuExteriorShape = RoundedCornerShape(28.dp)
+    val MenuExteriorShape = RoundedCornerShape(20.dp)
     val MenuGroupShape = RoundedCornerShape(20.dp)
     val MenuItemShape = RoundedCornerShape(8.dp)
     val SearchExteriorCornerRadius = 24.dp
