@@ -364,7 +364,7 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         Text(
-                            text = "YOUR MUSIC",
+                            text = "AUX  /  YOUR MUSIC",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
