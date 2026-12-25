@@ -65,9 +65,9 @@ fun MetrolistTheme(
     SystemBarIconContrast(darkTheme)
     val isTv = remember(context) { context.isAndroidTv() }
 
-    val baseColorScheme = rememberAppColorScheme(darkTheme, themeColor, themeColorFromArtwork, dynamicColor)
+    val baseColorScheme = rememberAppColorScheme(darkTheme, themeColor, themeColorFromArtwork, dynamicColor).auxPalette(darkTheme)
     val playerDarkColorScheme =
-        if (darkTheme) baseColorScheme else rememberAppColorScheme(true, themeColor, themeColorFromArtwork, dynamicColor)
+        if (darkTheme) baseColorScheme else rememberAppColorScheme(true, themeColor, themeColorFromArtwork, dynamicColor).auxPalette(true)
 
     val colorScheme =
         remember(baseColorScheme, pureBlack, darkTheme) {
@@ -100,6 +100,37 @@ fun MetrolistTheme(
             }
         }
     }
+}
+
+
+/**
+ * Aux uses a restrained black, charcoal and champagne-gold palette.
+ * Keep artwork colours inside the expanded player, not across the whole app UI.
+ */
+private fun ColorScheme.auxPalette(dark: Boolean): ColorScheme {
+    val gold = Color(0xFFD6B66F)
+    val darkGold = Color(0xFFB99A55)
+    return copy(
+        primary = if (dark) gold else Color(0xFF80652E),
+        onPrimary = if (dark) Color(0xFF17130A) else Color.White,
+        primaryContainer = if (dark) Color(0xFF292315) else Color(0xFFF2E8CE),
+        onPrimaryContainer = if (dark) Color(0xFFF3E6C5) else Color(0xFF30240B),
+        secondary = if (dark) gold else darkGold,
+        onSecondary = if (dark) Color(0xFF17130A) else Color.White,
+        secondaryContainer = if (dark) Color(0xFF211D14) else Color(0xFFF3EBD9),
+        onSecondaryContainer = if (dark) Color(0xFFE9D9B2) else Color(0xFF30240B),
+        tertiary = if (dark) Color(0xFFC7B68C) else Color(0xFF75613A),
+        background = if (dark) Color.Black else Color(0xFFFAF9F6),
+        surface = if (dark) Color.Black else Color(0xFFFAF9F6),
+        surfaceDim = if (dark) Color.Black else Color(0xFFF0EEE8),
+        surfaceContainerLowest = if (dark) Color.Black else Color.White,
+        surfaceContainerLow = if (dark) Color(0xFF090909) else Color(0xFFF6F4EF),
+        surfaceContainer = if (dark) Color(0xFF101010) else Color(0xFFF1EFE9),
+        surfaceContainerHigh = if (dark) Color(0xFF171717) else Color(0xFFECEAE4),
+        surfaceContainerHighest = if (dark) Color(0xFF202020) else Color(0xFFE6E4DE),
+        outline = if (dark) Color(0xFF49443A) else Color(0xFF8B8578),
+        outlineVariant = if (dark) Color(0xFF29251D) else Color(0xFFD9D5CB),
+    )
 }
 
 @Composable
