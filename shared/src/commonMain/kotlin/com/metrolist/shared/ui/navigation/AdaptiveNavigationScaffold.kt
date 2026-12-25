@@ -640,13 +640,14 @@ private fun <T> SlimNavigationBarContent(
     itemModifier: @Composable (T) -> Modifier,
     isCompact: Boolean,
 ) {
+    val auxNavigationColor = MaterialTheme.colorScheme.surface
     ShortNavigationBar(
         modifier =
             Modifier
-                .background(containerColor)
+                .background(auxNavigationColor)
                 .windowInsetsPadding(ShortNavigationBarDefaults.windowInsets)
-                .height(56.dp),
-        containerColor = containerColor,
+                .height(64.dp),
+        containerColor = auxNavigationColor,
         windowInsets = WindowInsets(0),
         arrangement =
             if (isCompact) {
@@ -666,7 +667,13 @@ private fun <T> SlimNavigationBarContent(
                         contentDescription = item.label,
                     )
                 },
-                label = null,
+                label = {
+                    Text(
+                        text = item.label,
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                    )
+                },
                 iconPosition =
                     if (isCompact) {
                         NavigationItemIconPosition.Top
