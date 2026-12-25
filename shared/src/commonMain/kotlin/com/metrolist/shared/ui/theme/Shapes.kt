@@ -35,10 +35,10 @@ val MetrolistShapes =
 
 private val EnhancedSmallThumbnailShape = RoundedCornerShape(8.dp)
 private val EnhancedThumbnailShape = RoundedCornerShape(12.dp)
-private val EnhancedAlbumArtShape = RoundedCornerShape(32.dp)
+private val EnhancedAlbumArtShape = RoundedCornerShape(24.dp)
 
 object ComponentShapes {
-    val CardShape = RoundedCornerShape(20.dp)
+    val CardShape = RoundedCornerShape(16.dp)
     val BottomSheetShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
     val SmallThumbnailShape = EnhancedSmallThumbnailShape
     val ThumbnailShape = EnhancedThumbnailShape
@@ -46,7 +46,7 @@ object ComponentShapes {
     val MenuExteriorShape = RoundedCornerShape(20.dp)
     val MenuGroupShape = RoundedCornerShape(20.dp)
     val MenuItemShape = RoundedCornerShape(8.dp)
-    val SearchExteriorCornerRadius = 24.dp
+    val SearchExteriorCornerRadius = 18.dp
     val SearchItemCornerRadius = 6.dp
 }
 
