@@ -417,7 +417,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = if (hasReleaseSigning) signingConfigs["release"] else null
+            // Always sign CI release APKs so they can be installed directly.
+            // Replace the CI debug key with a stable production keystore for public releases.
+            signingConfig = if (hasReleaseSigning) signingConfigs["release"] else signingConfigs.getByName("debug")
         }
         create("benchmark") {
             initWith(getByName("release"))
