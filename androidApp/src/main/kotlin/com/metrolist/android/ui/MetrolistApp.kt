@@ -413,7 +413,6 @@ fun MetrolistApp(
     onExitApp: () -> Unit = {},
     onIncomingIntentConsumed: (Intent) -> Unit = {},
 ) {
-    val hasDynamicColorSdk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val context = LocalContext.current
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val directionToNavigationRail = if (isLtr) FocusDirection.Left else FocusDirection.Right
@@ -427,12 +426,9 @@ fun MetrolistApp(
         onStopOrDispose { }
     }
 
-    val materialYouEnabled = Settings.shared.materialYouEnabled
-    val songArtworkColorsEnabled = materialYouEnabled && Settings.shared.dynamicTheme
-
-    Settings.shared.systemInDarkTheme = isSystemInDarkTheme()
-    val darkTheme = Settings.shared.getCurrentThemeIsDark()
-    val pureBlack = Settings.shared.isPureBlackTheme(darkTheme)
+    // Aux owns a fixed dark appearance; saved theme preferences cannot alter its interface.
+    val darkTheme = true
+    val pureBlack = true
 
     val coroutineScope = rememberCoroutineScope()
     LaunchedEffect(authManager) {
@@ -468,24 +464,7 @@ fun MetrolistApp(
         BlockScreenshots()
     }
 
-    val artworkSeedColor =
-        playbackViewModel.seedColor
-            .collectAsState()
-            .value
-            .takeIf { songArtworkColorsEnabled }
-    MetrolistTheme(
-        darkTheme = darkTheme,
-        dynamicColor = materialYouEnabled && hasDynamicColorSdk && artworkSeedColor == null,
-        themeColor =
-            resolveThemeSeedColor(
-                materialYouEnabled = materialYouEnabled,
-                songArtworkColorsEnabled = songArtworkColorsEnabled,
-                selectedThemeColor = Settings.shared.selectedThemeColor,
-                artworkSeedColor = artworkSeedColor,
-            ),
-        themeColorFromArtwork = artworkSeedColor != null,
-        pureBlack = pureBlack,
-    ) {
+    MetrolistTheme() {
         val appBackground = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface
         val horizontalSystemBars = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
         val playerBackgroundOpaque = MaterialTheme.colorScheme.surfaceContainer.alpha == 1f
@@ -820,12 +799,12 @@ fun MetrolistApp(
         val adaptiveLayout =
             currentAdaptiveLayout(
                 adaptiveFormFactor,
-                forceBottomNavBar = Settings.shared.forceBottomNavBar,
-                slimNavBar = Settings.shared.slimNavBar,
+                forceBottomNavBar = true,
+                slimNavBar = true,
             ).withPointerInput(useDesktopLayout)
         val useDesktopUi = adaptiveLayout.formFactor == AdaptiveFormFactor.DESKTOP
         val useDesktopMiniPlayer =
-            shouldUseDesktopMiniPlayer(useDesktopUi, LocalConfiguration.current.smallestScreenWidthDp, Settings.shared.miniPlayerType)
+            shouldUseDesktopMiniPlayer(useDesktopUi, LocalConfiguration.current.smallestScreenWidthDp, MiniPlayerType.MODERN)
         val captionHeight = WindowInsets.captionBar.getTop(LocalDensity.current)
         val statusBarHeight = WindowInsets.statusBars.getTop(LocalDensity.current)
         val hasDesktopCaption = shouldUseDesktopCaption(Build.VERSION.SDK_INT, captionHeight, useDesktopLayout, statusBarHeight)
@@ -841,7 +820,7 @@ fun MetrolistApp(
         val useNavigationRail = !navigationSuiteType.isNavigationBar
         // Hiding navigation must not move the retained lookahead tree between scaffolds.
         val useFloatingNavBar =
-            Settings.shared.floatingNavBar && !useDesktopUi && !usesDirectionalNavigation &&
+            false && !useDesktopUi && !usesDirectionalNavigation &&
                 navigationSuiteType.isNavigationBar
         val density = LocalDensity.current
         // Only compact-height layouts hide the mini player for the IME; avoid observing IME frames on standard phones.
@@ -863,7 +842,7 @@ fun MetrolistApp(
         val shouldShowTopBar =
             navigationState.topLevelRoute in topLevelScreens && currentRoute in topLevelScreens
 
-        val useFloatingTopBar = Settings.shared.floatingTopBar && !hasDesktopCaption
+        val useFloatingTopBar = false && !hasDesktopCaption
         val topAppBarScrollBehavior = appBarScrollBehavior()
         val selectedRailFocusRequester = remember { FocusRequester() }
         val contentFocusRequester = remember { FocusRequester() }
@@ -912,8 +891,8 @@ fun MetrolistApp(
                 label = "navigationVisibility",
             )
         val hasBottomNavigation = navigationSuiteType.isNavigationBar
-        val isExpressiveMiniPlayer = Settings.shared.miniPlayerType == MiniPlayerType.EXPRESSIVE && !useDesktopMiniPlayer
-        val isModernMiniPlayer = Settings.shared.miniPlayerType == MiniPlayerType.MODERN && !useDesktopMiniPlayer
+        val isExpressiveMiniPlayer = false
+        val isModernMiniPlayer = !useDesktopMiniPlayer
         val miniPlayerBottomSpacing =
             when {
                 isExpressiveMiniPlayer -> ModernMiniPlayerBottomSpacing
