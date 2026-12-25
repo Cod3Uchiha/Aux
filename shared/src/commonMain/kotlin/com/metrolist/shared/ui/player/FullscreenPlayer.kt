@@ -177,7 +177,7 @@ fun FullscreenPlayerContent(
             if (!supportsNativeBlur()) {
                 BlurredArtworkBackground(
                     url = currentSong.displayThumbnail,
-                    modifier = Modifier.fillMaxSize().alpha(0.22f),
+                    modifier = Modifier.fillMaxSize().alpha(0.13f),
                     blurRadiusPx = 120f,
                     crossfade = true,
                 )
@@ -237,8 +237,8 @@ fun FullscreenPlayerContent(
                             Modifier
                                 .fillMaxWidth(if (isSplitScreen) 1f else 0.8f)
                                 .aspectRatio(1f)
-                                .clip(RoundedCornerShape(28.dp))
-                                .shadow(24.dp, RoundedCornerShape(28.dp)),
+                                .clip(RoundedCornerShape(24.dp))
+                                .shadow(16.dp, RoundedCornerShape(24.dp)),
                         contentScale = ContentScale.Crop,
                     )
                 }
@@ -437,7 +437,7 @@ private fun FullscreenControlsOverlay(
                 modifier =
                     Modifier
                         .fillMaxSize()
-                        .background(Color.Black.copy(alpha = 0.5f)),
+                        .background(Color.Black.copy(alpha = 0.64f)),
             ) {
                 val systemBarsPadding = WindowInsets.systemBars.asPaddingValues()
                 val topPadding = systemBarsPadding.calculateTopPadding()
