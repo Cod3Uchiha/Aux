@@ -308,7 +308,7 @@ fun SearchBar(
         if (!isWide && !isTv) {
             val searchBarColors =
                 SearchBarDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                 )
             Surface(
                 shape = SearchBarDefaults.inputFieldShape,
@@ -320,6 +320,7 @@ fun SearchBar(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
+                                .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.42f), SearchBarDefaults.inputFieldShape)
                                 .focusRequester(focusRequester),
                         placeholder = { Text(text = placeholder, maxLines = 1, overflow = TextOverflow.Clip) },
                         leadingIcon = {
