@@ -31,7 +31,6 @@ import com.metrolist.shared.ui.haptics.MetrolistHapticsProvider
 import com.metrolist.shared.ui.theme.LocalPlayerDarkThemeColorScheme
 import com.metrolist.shared.ui.theme.MetrolistShapes
 import com.metrolist.shared.ui.theme.ThemeColorExtractor
-import com.metrolist.shared.ui.theme.getAppTypography
 import com.metrolist.shared.ui.theme.pureBlack
 
 private val AuxColors = darkColorScheme(
