@@ -1,92 +1,39 @@
 /**
- * Metrolist Project (C) 2026
- * Licensed under GPL-3.0 | See git history for contributors
+ * Aux Project
+ * Licensed under GPL-3.0 | See upstream attribution and license.
  */
 
 package com.metrolist.android.ui.theme
 
-import android.content.Context
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import com.metrolist.android.utils.AppFontManager
-import com.metrolist.android.utils.QuickFontManager
-import com.metrolist.shared.settings.FontOption
-import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.theme.MetrolistTypography
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
+/** Aux uses the device system typeface; font packs and user font overrides are intentionally disabled. */
 @Composable
 fun getAppTypography(): Typography {
-    val context = LocalContext.current
-    val appFont = Settings.shared.appFont
-    val customFontFile = Settings.shared.androidCustomFontFile
-    val activeFontId = Settings.shared.androidActiveFontId
-    val font by produceState<FontFamily>(FontFamily.Default, appFont, customFontFile, activeFontId) {
-        value = withContext(Dispatchers.IO) { resolveFontFamily(context, appFont, customFontFile, activeFontId) }
-    }
-    val typography = MetrolistTypography()
-
-    return remember(typography, font) {
+    val base = MetrolistTypography()
+    return remember(base) {
         Typography(
-            fontFamily = font,
-            displayLarge = typography.displayLarge.copy(fontFamily = font, fontWeight = FontWeight.SemiBold),
-            displayMedium = typography.displayMedium.copy(fontFamily = font, fontWeight = FontWeight.SemiBold),
-            displaySmall = typography.displaySmall.copy(fontFamily = font),
-            headlineLarge = typography.headlineLarge.copy(fontFamily = font, fontWeight = FontWeight.SemiBold),
-            headlineMedium = typography.headlineMedium.copy(fontFamily = font, fontWeight = FontWeight.SemiBold),
-            headlineSmall = typography.headlineSmall.copy(fontFamily = font),
-            titleLarge = typography.titleLarge.copy(fontFamily = font, fontWeight = FontWeight.Medium),
-            titleMedium = typography.titleMedium.copy(fontFamily = font),
-            titleSmall = typography.titleSmall.copy(fontFamily = font),
-            bodyLarge = typography.bodyLarge.copy(fontFamily = font),
-            bodyMedium = typography.bodyMedium.copy(fontFamily = font),
-            bodySmall = typography.bodySmall.copy(fontFamily = font),
-            labelLarge = typography.labelLarge.copy(fontFamily = font),
-            labelMedium = typography.labelMedium.copy(fontFamily = font),
-            labelSmall = typography.labelSmall.copy(fontFamily = font),
+            fontFamily = FontFamily.Default,
+            displayLarge = base.displayLarge.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
+            displayMedium = base.displayMedium.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
+            displaySmall = base.displaySmall.copy(fontFamily = FontFamily.Default),
+            headlineLarge = base.headlineLarge.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
+            headlineMedium = base.headlineMedium.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
+            headlineSmall = base.headlineSmall.copy(fontFamily = FontFamily.Default),
+            titleLarge = base.titleLarge.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.Medium),
+            titleMedium = base.titleMedium.copy(fontFamily = FontFamily.Default),
+            titleSmall = base.titleSmall.copy(fontFamily = FontFamily.Default),
+            bodyLarge = base.bodyLarge.copy(fontFamily = FontFamily.Default),
+            bodyMedium = base.bodyMedium.copy(fontFamily = FontFamily.Default),
+            bodySmall = base.bodySmall.copy(fontFamily = FontFamily.Default),
+            labelLarge = base.labelLarge.copy(fontFamily = FontFamily.Default),
+            labelMedium = base.labelMedium.copy(fontFamily = FontFamily.Default),
+            labelSmall = base.labelSmall.copy(fontFamily = FontFamily.Default),
         )
     }
-}
-
-private fun resolveFontFamily(
-    context: Context,
-    appFont: FontOption,
-    customFontFile: String,
-    activeFontId: String,
-): FontFamily {
-    when (activeFontId) {
-        QuickFontManager.SYSTEM_ID -> {
-            return FontFamily.Default
-        }
-
-        QuickFontManager.CUSTOM_ID -> {
-            return AppFontManager.loadFontFamily(context, customFontFile)
-        }
-
-        else -> {
-            if (QuickFontManager.isSupportedId(activeFontId)) {
-                return QuickFontManager.loadFontFamily(context, activeFontId)
-            }
-        }
-    }
-
-    if (activeFontId.isNotEmpty()) return FontFamily.Default
-
-    if (appFont == FontOption.GOOGLE_SANS) {
-        return QuickFontManager.loadFontFamily(context, QuickFontManager.GOOGLE_SANS_ID)
-    }
-
-    if (customFontFile.isNotBlank()) {
-        val customFont = AppFontManager.loadFontFamily(context, customFontFile)
-        if (customFont != FontFamily.Default) return customFont
-    }
-
-    return FontFamily.Default
 }
