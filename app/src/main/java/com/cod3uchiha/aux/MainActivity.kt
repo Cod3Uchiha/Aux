@@ -14,15 +14,16 @@ import android.widget.TextView
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.DefaultHttpDataSource
-import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.metrolist.innertubex.InnerTube
+import com.metrolist.innertubex.cipher.PlayerConfigRepository
+import com.metrolist.innertubex.cipher.RemotePlayerConfigStore
+import com.metrolist.innertubex.cipher.YouTubeCipherService
 import com.metrolist.innertubex.extraction.AudioQuality
 import com.metrolist.innertubex.extraction.ContentHints
-import com.metrolist.innertubex.extraction.PlayableStream
-import com.metrolist.innertubex.extraction.YouTubeStreams
+import com.metrolist.innertubex.extraction.InnerTubeExtractor
+import com.metrolist.innertubex.extraction.YtConfigParserImpl
 import com.metrolist.innertubex.pages.SearchFilter
 import com.metrolist.innertubex.pages.SongItem
 import com.metrolist.innertubex.pages.searchPage
@@ -40,7 +41,7 @@ class MainActivity : Activity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private lateinit var httpClient: HttpClient
     private lateinit var innerTube: InnerTube
-    private lateinit var streams: YouTubeStreams
+    private lateinit var extractor: InnerTubeExtractor
     private lateinit var list: ListView
     private lateinit var status: TextView
     private lateinit var search: EditText
@@ -60,7 +61,20 @@ class MainActivity : Activity() {
 
         httpClient = HttpClient(OkHttp)
         innerTube = InnerTube(httpClient)
-        streams = YouTubeStreams(innerTube)
+        val configStore = RemotePlayerConfigStore(
+            httpClient = httpClient,
+            repository = PlayerConfigRepository.disabled()
+        )
+        val cipher = YouTubeCipherService(httpClient, configStore)
+        extractor = InnerTubeExtractor(
+            configParser = YtConfigParserImpl(
+                httpClient = httpClient,
+                innerTube = innerTube,
+                cipherService = cipher
+            ),
+            cipherService = cipher,
+            innerTube = innerTube
+        )
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -90,13 +104,13 @@ class MainActivity : Activity() {
             setHintTextColor(Color.DKGRAY)
             setTextColor(Color.WHITE)
             textSize = 15f
-            singleLine = true
+            maxLines = 1
             imeOptions = EditorInfo.IME_ACTION_SEARCH
             setPadding(dp(14), 0, dp(14), 0)
             background = rounded(Color.rgb(20, 20, 20), dp(12))
-            setOnEditorActionListener { _, action, _ ->
+            setOnEditorActionListener { view, action, _ ->
                 if (action == EditorInfo.IME_ACTION_SEARCH) {
-                    searchSongs(text.toString())
+                    searchSongs(view.text.toString())
                     true
                 } else false
             }
@@ -136,7 +150,7 @@ class MainActivity : Activity() {
         controllerFuture.addListener({
             try {
                 controller = controllerFuture.get()
-            } catch (e: ExecutionException) {
+            } catch (_: ExecutionException) {
                 status.text = "PLAYER UNAVAILABLE"
             } catch (_: Exception) {
                 status.text = "PLAYER UNAVAILABLE"
@@ -170,13 +184,17 @@ class MainActivity : Activity() {
         status.text = "RESOLVING STREAM"
         scope.launch {
             try {
-                val playable = streams.resolve(
+                val stream = extractor.extract(
                     videoId = song.id,
                     hints = ContentHints(wantVideo = false),
                     audioQuality = AudioQuality.HIGH
-                )
+                ) ?: throw IllegalStateException("No playable stream")
+                if (stream.audioUrl.isBlank()) {
+                    throw IllegalStateException("SABR-only stream is not supported by this player build")
+                }
                 val player = controller ?: throw IllegalStateException("Player service is still starting")
                 val mediaItem = MediaItem.Builder()
+                    .setUri(stream.audioUrl)
                     .setMediaId(song.id)
                     .setMediaMetadata(
                         MediaMetadata.Builder()
@@ -186,29 +204,11 @@ class MainActivity : Activity() {
                             .build()
                     )
                     .build()
-
-                val mediaSource = when (playable) {
-                    is PlayableStream.Direct, is PlayableStream.Hls -> {
-                        val http = DefaultHttpDataSource.Factory()
-                            .setDefaultRequestProperties(playable.stream.headers)
-                            .setUserAgent("com.cod3uchiha.aux")
-                        androidx.media3.exoplayer.source.DefaultMediaSourceFactory(http)
-                            .createMediaSource(mediaItem.buildUpon().setUri(playable.stream.audioUrl).build())
-                    }
-                    is PlayableStream.Sabr -> {
-                        val sabrItem = mediaItem.buildUpon()
-                            .setUri("aux-sabr://${song.id}")
-                            .setMimeType(playable.stream.mimeType ?: "audio/webm")
-                            .build()
-                        ProgressiveMediaSource.Factory(SabrDataSource.Factory(playable))
-                            .createMediaSource(sabrItem)
-                    }
-                }
-                player.setMediaSource(mediaSource)
+                player.setMediaItem(mediaItem)
                 player.prepare()
                 player.play()
                 status.text = "NOW PLAYING · ${song.title}"
-            } catch (error: Exception) {
+            } catch (_: Exception) {
                 status.text = "PLAYBACK FAILED"
             }
         }
@@ -218,7 +218,6 @@ class MainActivity : Activity() {
         MediaController.releaseFuture(controllerFuture)
         scope.cancel()
         CoroutineScope(Dispatchers.IO).launch {
-            streams.close()
             innerTube.close()
             httpClient.close()
         }
