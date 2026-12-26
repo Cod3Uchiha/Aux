@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.cod3uchiha.aux"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.cod3uchiha.aux"
