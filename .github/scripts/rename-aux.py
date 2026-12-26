@@ -26,6 +26,8 @@ for name in tracked:
         "com.github.MetrolistGroup.innertubex": "__UPSTREAM_INNERTUBEX__",
         "com.github.MetrolistGroup": "__UPSTREAM_GROUP_COORD__",
         "MetrolistGroup": "__UPSTREAM_GROUP__",
+        "MetrolistGroup/Metrolist": "__UPSTREAM_REPOSITORY__",
+        "MetrolistGroup/Metrolist": "__UPSTREAM_REPOSITORY__",
         "metrolist.cc": "__UPSTREAM_DOMAIN__",
         "METROLIST.CC": "__UPSTREAM_DOMAIN_UPPER__",
     }
