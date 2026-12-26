@@ -33,12 +33,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import com.google.common.util.concurrent.MoreExecutors
 import java.util.concurrent.ExecutionException
 
 @UnstableApi
 class MainActivity : Activity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private lateinit var httpClient: HttpClient
     private lateinit var innerTube: InnerTube
     private lateinit var streams: YouTubeStreams
     private lateinit var list: ListView
@@ -58,7 +58,8 @@ class MainActivity : Activity() {
         window.navigationBarColor = black
         window.decorView.systemUiVisibility = 0
 
-        innerTube = InnerTube(HttpClient(OkHttp))
+        httpClient = HttpClient(OkHttp)
+        innerTube = InnerTube(httpClient)
         streams = YouTubeStreams(innerTube)
 
         val root = LinearLayout(this).apply {
@@ -140,7 +141,7 @@ class MainActivity : Activity() {
             } catch (_: Exception) {
                 status.text = "PLAYER UNAVAILABLE"
             }
-        }, MoreExecutors.directExecutor())
+        }, java.util.concurrent.Executor { command -> command.run() })
     }
 
     private fun searchSongs(query: String) {
@@ -208,7 +209,7 @@ class MainActivity : Activity() {
                 player.play()
                 status.text = "NOW PLAYING · ${song.title}"
             } catch (error: Exception) {
-                status.text = "PLAYBACK FAILED · ${error.message?.take(70) ?: "UNKNOWN"}"
+                status.text = "PLAYBACK FAILED"
             }
         }
     }
@@ -219,6 +220,7 @@ class MainActivity : Activity() {
         CoroutineScope(Dispatchers.IO).launch {
             streams.close()
             innerTube.close()
+            httpClient.close()
         }
         super.onDestroy()
     }
