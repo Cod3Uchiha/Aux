@@ -1,34 +1,31 @@
 # Aux
 
-A standalone, deliberately small Android shell for YouTube Music.
+A standalone Android music player created by Cod3uchiha.
 
-- App name: Aux
-- Creator: Cod3uchiha
 - Application ID: `com.cod3uchiha.aux`
 - Minimum Android: 8.0 (API 26)
-- Designed to run on Android 12 / API 31
-- UI palette: pure black and champagne gold
-- No Metrolist source code or dependencies
-- No bundled playback engine; uses the Android System WebView
+- Target: Android 12 and newer
+- Interface: pure black with champagne-gold accents
+- Playback: native AndroidX Media3 / ExoPlayer and MediaSession
+- Music API and stream extraction: InnerTubeX
+- No WebView-based music playback
+- No Metrolist UI, branding, or application source copied into Aux
 
 ## Build
 
-Open this project in Android Studio or run:
-
 ```bash
 gradle :app:assembleDebug
+gradle :app:assembleRelease
 ```
 
-APK: `app/build/outputs/apk/debug/app-debug.apk`
+The GitHub Actions workflow builds both variants and uploads them as an artifact.
 
-Both debug and release variants use the requested package ID `com.cod3uchiha.aux`. The debug APK is signed with the standard Android debug key and is suitable for testing. The release APK is minified but unsigned until a private release keystore is configured.
+## Current implementation
 
-## YouTube Music behavior
+Aux searches YouTube Music for songs using InnerTubeX, resolves audio streams, and sends the resulting media source to Media3. Direct and HLS streams use native HTTP data sources. SABR audio is passed to Media3 through a streaming data-source bridge. Playback runs in a MediaSessionService so Android can keep it playing in the background and expose system media controls.
 
-Aux loads the official YouTube Music web experience inside Android System WebView. Availability, account login, playback, and media behavior depend on YouTube's current web policies and the device's installed WebView.
+The InnerTubeX integration currently runs without an account session or PO-token provider. Some YouTube streams may therefore fail when YouTube requires account authentication or additional bot-attestation tokens. Google sign-in and account synchronization are not implemented yet.
 
-Google may restrict account sign-in inside embedded WebViews. If that happens, use of the official YouTube Music Android app or a supported browser may be required. This first build is a lightweight web-based client shell, not a native InnerTube stream extractor or a complete background-media implementation.
+## Size
 
-## Size target
-
-The app intentionally has no third-party runtime libraries and relies on the system WebView. Release minification and resource shrinking are enabled. The 3–5 MB target must be confirmed against the actual generated APK; APK size varies with Android Gradle Plugin and build tooling.
+The previous 3–5 MB goal is unlikely to be achievable with a full InnerTubeX + Media3 playback stack. The actual APK size must be measured from a successful CI build; no size claim is made before that build.
