@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="aux_black">#000000</color>
+    <color name="aux_surface">#111111</color>
+    <color name="aux_gold">#D6B36A</color>
+    <color name="aux_muted">#888888</color>
+</resources>

@@ -1,48 +1,34 @@
 # Aux
 
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Aux app icon" width="144" />
-</p>
+A standalone, deliberately small Android shell for YouTube Music.
 
-<h3 align="center">Aux — your music, without the noise.</h3>
+- App name: Aux
+- Creator: Cod3uchiha
+- Application ID: `com.cod3uchiha.aux`
+- Minimum Android: 8.0 (API 26)
+- Designed to run on Android 12 / API 31
+- UI palette: pure black and champagne gold
+- No Metrolist source code or dependencies
+- No bundled playback engine; uses the Android System WebView
 
-<p align="center">
-  A minimal, black-and-gold Android music player powered by YouTube Music.
-</p>
+## Build
 
-<p align="center">
-  <a href="https://github.com/Cod3Uchiha/Player/actions/workflows/aux-android-build.yml">Android builds</a> ·
-  <a href="https://github.com/Cod3Uchiha/Player">Source code</a>
-</p>
+Open this project in Android Studio or run:
 
-## Features
+```bash
+gradle :app:assembleDebug
+```
 
-- Search and stream music from YouTube Music.
-- Sign in to access your YouTube Music library.
-- Browse songs, albums, artists and playlists.
-- Background playback, queue controls and media notifications.
-- Save music for offline playback where supported.
-- Black interface with restrained champagne-gold accents.
-- No advertisements added by Aux.
+APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-## Android build
+The debug variant uses the package `com.cod3uchiha.aux.debug`. The release variant uses the requested `com.cod3uchiha.aux` ID.
 
-The Android application is in `androidApp`. The FOSS release workflow builds the APK:
+## YouTube Music behavior
 
-1. Open [Actions](https://github.com/Cod3Uchiha/Player/actions/workflows/aux-android-build.yml).
-2. Select the latest successful **Aux Android APK** run.
-3. Download the `Aux-foss-release-apk` artifact.
+Aux loads the official YouTube Music web experience inside Android System WebView. Availability, account login, playback, and media behavior depend on YouTube's current web policies and the device's installed WebView.
 
-## Project status
+Google may restrict account sign-in inside embedded WebViews. If that happens, use of the official YouTube Music Android app or a supported browser may be required. This first build is a lightweight web-based client shell, not a native InnerTube stream extractor or a complete background-media implementation.
 
-Aux is actively being separated from its inherited interface and branding. Some internal implementation names and upstream dependency coordinates have not yet been renamed. The current Android app is the supported target.
+## Size target
 
-## Legal and upstream notices
-
-Aux is an independently maintained modification of the GPL-3.0-licensed [Metrolist](https://github.com/MetrolistGroup/Metrolist) project. Original copyright notices, license terms and required attributions are retained. Aux is not affiliated with or endorsed by the original developers, YouTube or Google.
-
-YouTube Music access relies on unofficial interfaces and may stop working if those interfaces change. Use the application in accordance with applicable terms and laws.
-
-## License
-
-This project is distributed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+The app intentionally has no third-party runtime libraries and relies on the system WebView. Release minification and resource shrinking are enabled. The 3–5 MB target must be confirmed against the actual generated APK; APK size varies with Android Gradle Plugin and build tooling.
