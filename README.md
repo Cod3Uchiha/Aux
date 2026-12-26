@@ -21,7 +21,7 @@ gradle :app:assembleDebug
 
 APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-The debug variant uses the package `com.cod3uchiha.aux.debug`. The release variant uses the requested `com.cod3uchiha.aux` ID.
+Both debug and release variants use the requested package ID `com.cod3uchiha.aux`. The debug APK is signed with the standard Android debug key and is suitable for testing. The release APK is minified but unsigned until a private release keystore is configured.
 
 ## YouTube Music behavior
 
