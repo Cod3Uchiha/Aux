@@ -1,0 +1,1 @@
+Aux standalone Android project. Build verification is handled by .github/workflows/android.yml.
