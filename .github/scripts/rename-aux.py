@@ -64,3 +64,5 @@ Path(".aux-namespace-migrated").write_text(
     encoding="utf-8",
 )
 print(f"Updated {changed} text files and moved/renamed {len(moves)} paths.")
+
+# Trigger workflow after the workflow definition is present on main.
