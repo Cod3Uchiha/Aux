@@ -34,6 +34,7 @@ for name in tracked:
     for old, token in protected.items():
         text = text.replace(old, token)
     # Explicit application/shared package names; generic application-owned packages follow the same root.
+    text = text.replace("com.metrolist.music", "com.cod3uchiha.aux")
     text = text.replace("com.metrolist.android", "com.cod3uchiha.aux.android")
     text = text.replace("com.metrolist.shared", "com.cod3uchiha.aux.shared")
     text = text.replace("com.metrolist", "com.cod3uchiha.aux")
